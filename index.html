@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>OKX Filo Takip Terminali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body data-fleet="live">
+  <div class="app-shell">
+    <!-- Üst Sabit Bar -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>OKX Filo Terminali</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="okx-live-pill" class="live-pill"><span class="pulse-dot"></span>OKX Canlı</span>
+          <button id="btn-refresh" class="icon-btn" title="Yenile">↻</button>
+          <button id="btn-settings" class="icon-btn" title="API Ayarları">⚙</button>
+        </div>
+      </div>
+      <div class="fleet-tabs" role="tablist">
+        <button class="fleet-tab active" data-fleet-btn="live">🔥 Canlı Filo</button>
+        <button class="fleet-tab" data-fleet-btn="paper">🧪 Paper Filo</button>
+        <button class="fleet-tab" data-fleet-btn="compare">⚖️ Kıyas</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="card hidden"></div>
+
+    <!-- Sekme 1: Özet -->
+    <main id="view-overview" class="view-section"></main>
+
+    <!-- Sekme 2: Grafikler -->
+    <main id="view-charts" class="view-section hidden"></main>
+
+    <!-- Sekme 3: Takvim -->
+    <main id="view-calendar" class="view-section hidden"></main>
+
+    <!-- Sekme 4: Sağlık & Rejim -->
+    <main id="view-health" class="view-section hidden"></main>
+
+    <!-- Sekme 5: İşlemler & Raporlar -->
+    <main id="view-trades" class="view-section hidden"></main>
+  </div>
+
+  <!-- Alt Navigasyon -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="overview"><span class="nav-icon">⚡</span><span>Özet</span></button>
+    <button class="nav-item" data-tab="charts"><span class="nav-icon">📈</span><span>Grafikler</span></button>
+    <button class="nav-item" data-tab="calendar"><span class="nav-icon">📅</span><span>Takvim</span></button>
+    <button class="nav-item" data-tab="health"><span class="nav-icon">🩺</span><span>Sağlık</span></button>
+    <button class="nav-item" data-tab="trades"><span class="nav-icon">📑</span><span>İşlemler</span></button>
+  </nav>
+
+  <!-- Alt Çekmece (Takvim Gün Detayı / Ayarlar) -->
+  <div id="sheet-backdrop" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="sheet-title">Detay</strong>
+        <button id="sheet-close" class="icon-btn">✕</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
