@@ -332,6 +332,46 @@ html, body {
   width: 100%;
 }
 
+.chart-box-sm {
+  position: relative;
+  height: 185px;
+  width: 100%;
+}
+
+.chart-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.mini-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.mini-toggle button.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
 /* Calendar Heatmap */
 .cal-header {
   display: flex;
